@@ -1,7 +1,24 @@
 <script setup lang="ts">
-import { evoluxisServices } from '~/config/evoluxisServices';
+import type { Component } from 'vue'
 
-const featuredServices = evoluxisServices.slice(0, 4);
+import {
+  Building2,
+  ReceiptText,
+  FileCheck2,
+  IdCard,
+  ShieldCheck,
+} from 'lucide-vue-next'
+
+import { evoluxisServices } from '~/config/evoluxisServices'
+
+const featuredServices = evoluxisServices.slice(0, 4)
+
+const serviceIcons: Record<string, Component> = {
+  'legalizacao-empresarial': Building2,
+  'regularizacao-fiscal': ReceiptText,
+  'imposto-de-renda': FileCheck2,
+  'cpf-cnpj': IdCard,
+}
 </script>
 
 <template>
@@ -10,11 +27,17 @@ const featuredServices = evoluxisServices.slice(0, 4);
       <div class="row justify-content-center">
         <div class="col-12 text-center">
           <div class="tv-section-title-box mb-60">
-            <span class="tv-section-subtitle tv-spltv-text tv-spltv-in-right">Soluções</span>
-            <h4 class="tv-section-title pb-20 tv-spltv-text tv-spltv-in-right">Tudo que sua empresa precisa para operar com mais segurança.</h4>
+            <span class="tv-section-subtitle tv-spltv-text tv-spltv-in-right">
+              Soluções
+            </span>
+
+            <h4 class="tv-section-title pb-20 tv-spltv-text tv-spltv-in-right">
+              Tudo que sua empresa precisa para operar com mais segurança.
+            </h4>
           </div>
         </div>
       </div>
+
       <div class="row">
         <div
           v-for="(service, index) in featuredServices"
@@ -25,18 +48,34 @@ const featuredServices = evoluxisServices.slice(0, 4);
         >
           <div class="single-service-item mb-30">
             <span class="service-icon">
-              <i class="fa-solid fa-file-shield"></i>
-            </span>
-            <h3 class="service-section-title">{{ service.title }}</h3>
+  <component
+    :is="serviceIcons[service.slug] || ShieldCheck"
+    :size="34"
+    :stroke-width="1.8"
+  />
+</span>
+
+            <h3 class="service-section-title">
+              {{ service.title }}
+            </h3>
+
             <p>{{ service.summary }}</p>
-            <NuxtLink :to="`/service/${service.slug}`" class="tv-normal-btn">Saiba mais <i class="fa-solid fa-arrow-right"></i></NuxtLink>
+
+            <NuxtLink :to="`/service/${service.slug}`" class="tv-normal-btn">
+              Saiba mais
+              <i class="fa-solid fa-arrow-right"></i>
+            </NuxtLink>
           </div>
         </div>
       </div>
+
       <div class="row">
         <div class="col-12 text-center mt-30">
           <div class="service-bottom-text">
-            <p>Empresa parada por pendências? CNPJ irregular? Dificuldade para emitir notas? <NuxtLink to="/contact">Fale com a Evoluxis</NuxtLink>.</p>
+            <p>
+              Empresa parada por pendências? CNPJ irregular? Dificuldade para emitir notas?
+              <NuxtLink to="/contact">Fale com a Evoluxis</NuxtLink>.
+            </p>
           </div>
         </div>
       </div>

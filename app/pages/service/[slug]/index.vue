@@ -1,9 +1,29 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
+
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  Check,
+  ClipboardCheck,
+  FileCheck2,
+  FileText,
+  FolderOpen,
+  Handshake,
+  IdCard,
+  KeyRound,
+  ReceiptText,
+  ShieldCheck,
+} from 'lucide-vue-next'
+
 import Breadcrumb from "~/components/sections/Breadcrumb.vue";
 import CtaSectionOne from "~/components/sections/CtaSectionOne.vue";
 import { evoluxisServices } from "~/config/evoluxisServices";
 
 const route = useRoute();
+
 const service = computed(() => {
   const slug = String(route.params.slug || 'solucoes');
   return evoluxisServices.find((item) => item.slug === slug);
@@ -18,6 +38,17 @@ const menus = computed(() => [
   { label: 'Soluções', link: '/service' },
   { label: service.value?.title || 'Solução não encontrada' }
 ]);
+
+const serviceIcons: Record<string, Component> = {
+  'legalizacao-empresarial': Building2,
+  'regularizacao-fiscal': ReceiptText,
+  'imposto-de-renda': FileCheck2,
+  'cpf-cnpj': IdCard,
+  'certificado-digital': KeyRound,
+  'licencas-alvaras': ClipboardCheck,
+  'certidoes-empresariais': FileText,
+  'apoio-ao-empreendedor': Handshake,
+}
 </script>
 
 <template>
@@ -33,6 +64,7 @@ const menus = computed(() => [
               <h2 class="tv-section-title tv-spltv-text tv-spltv-in-right">{{ service.heroTitle }}</h2>
               <p class="mt-20">{{ service.description }}</p>
             </div>
+
             <div class="d-flex flex-wrap gap-3">
               <a href="https://wa.me/5511978576634" target="_blank" class="tv-btn-primary">
                 <span class="btn-wrap">
@@ -40,6 +72,7 @@ const menus = computed(() => [
                   <span class="btn-text2">Falar no WhatsApp</span>
                 </span>
               </a>
+
               <NuxtLink to="/service" class="tv-btn-secondary">
                 <span class="btn-wrap">
                   <span class="btn-text1">Ver todas as soluções</span>
@@ -48,14 +81,17 @@ const menus = computed(() => [
               </NuxtLink>
             </div>
           </div>
+
           <div class="col-xl-5 col-lg-5 mb-50">
             <div class="single-price-box active">
               <span class="tag">solução</span>
               <h4 class="price-package">Para quem é</h4>
               <p>{{ service.idealFor }}</p>
+
               <ul>
                 <li v-for="outcome in service.outcomes" :key="outcome">
-                  <i class="fa-regular fa-check"></i> {{ outcome }}
+                  <Check :size="16" :stroke-width="2.4" />
+                  {{ outcome }}
                 </li>
               </ul>
             </div>
@@ -74,12 +110,14 @@ const menus = computed(() => [
             </div>
           </div>
         </div>
+
         <div class="row">
           <div v-for="point in service.painPoints" :key="point" class="col-xl-3 col-lg-4 col-md-6 mb-30">
             <div class="single-service-item">
               <span class="service-icon">
-                <i class="fa-solid fa-circle-exclamation"></i>
+                <AlertCircle :size="32" :stroke-width="1.8" />
               </span>
+
               <p>{{ point }}</p>
             </div>
           </div>
@@ -93,25 +131,36 @@ const menus = computed(() => [
           <div class="col-xl-7 col-lg-7 mb-50">
             <div class="single-service-item gray-bg">
               <span class="service-icon">
-                <i class="fa-solid fa-file-circle-check"></i>
+                <component
+                  :is="serviceIcons[service.slug] || ShieldCheck"
+                  :size="32"
+                  :stroke-width="1.8"
+                />
               </span>
+
               <h3 class="service-section-title">O que a Evoluxis pode fazer por você</h3>
+
               <ul>
                 <li v-for="item in service.items" :key="item">
-                  <i class="fa-regular fa-check"></i> {{ item }}
+                  <Check :size="16" :stroke-width="2.4" />
+                  {{ item }}
                 </li>
               </ul>
             </div>
           </div>
+
           <div class="col-xl-5 col-lg-5 mb-50">
             <div class="single-service-item gray-bg">
               <span class="service-icon">
-                <i class="fa-solid fa-folder-open"></i>
+                <FolderOpen :size="32" :stroke-width="1.8" />
               </span>
+
               <h3 class="service-section-title">Documentos e informações úteis</h3>
+
               <ul>
                 <li v-for="document in service.documents" :key="document">
-                  <i class="fa-regular fa-check"></i> {{ document }}
+                  <Check :size="16" :stroke-width="2.4" />
+                  {{ document }}
                 </li>
               </ul>
             </div>
@@ -130,10 +179,12 @@ const menus = computed(() => [
             </div>
           </div>
         </div>
+
         <div class="row">
           <div v-for="(step, index) in service.steps" :key="step.title" class="col-xl-3 col-lg-6 col-md-6 mb-30">
             <div class="single-process-box">
               <img src="@/assets/img/process/process-1-1.png" alt="">
+
               <div class="process-box-content">
                 <span>ETAPA - {{ String(index + 1).padStart(2, '0') }}</span>
                 <h2>{{ step.title }}</h2>
@@ -155,6 +206,7 @@ const menus = computed(() => [
               <p class="mt-20">As respostas ajudam no primeiro entendimento. A orientação final depende da análise dos dados e documentos do seu caso.</p>
             </div>
           </div>
+
           <div class="col-xl-7 col-lg-7 mb-50">
             <div class="tv-faq-accordion">
               <div class="tv-custom-accordion">
@@ -173,6 +225,7 @@ const menus = computed(() => [
                         {{ faq.question }}
                       </button>
                     </h2>
+
                     <div
                       :id="`collapse-${service.slug}-${index}`"
                       class="accordion-collapse collapse"
@@ -203,15 +256,25 @@ const menus = computed(() => [
             </div>
           </div>
         </div>
+
         <div class="row">
           <div v-for="related in relatedServices" :key="related.slug" class="col-xl-4 col-lg-4 col-md-6 mb-30">
             <div class="single-service-item">
               <span class="service-icon">
-                <i class="fa-solid fa-arrow-up-right-dots"></i>
+                <component
+                  :is="serviceIcons[related.slug] || ArrowUpRight"
+                  :size="32"
+                  :stroke-width="1.8"
+                />
               </span>
+
               <h3 class="service-section-title">{{ related.title }}</h3>
               <p>{{ related.summary }}</p>
-              <NuxtLink :to="`/service/${related.slug}`" class="tv-normal-btn">Ver solução <i class="fa-solid fa-arrow-right"></i></NuxtLink>
+
+              <NuxtLink :to="`/service/${related.slug}`" class="tv-normal-btn">
+                Ver solução
+                <ArrowRight :size="16" :stroke-width="2.2" />
+              </NuxtLink>
             </div>
           </div>
         </div>
@@ -223,6 +286,7 @@ const menus = computed(() => [
     <div class="container text-center">
       <h2>Solução não encontrada</h2>
       <p>Confira a lista completa de soluções da Evoluxis.</p>
+
       <NuxtLink to="/service" class="tv-btn-primary">
         <span class="btn-wrap">
           <span class="btn-text1">Ver soluções</span>
